@@ -1,0 +1,5 @@
+tracepoint:kmem:mm_page_alloc /pid == $1/
+{
+    printf("%d %u %lu\n", pid, args->order, args->pfn);
+}
+

@@ -1,0 +1,12 @@
+#ifndef BPFTRACE_HAVE_BTF
+#include <linux/gfp.h>
+#endif
+
+kprobe:alloc_pages_mpol /pid == $1/
+{
+    printf("on entry: pid %d | policy_mode: %d | node_mask: 0x%llx | preferred_nid: %d\n",
+        pid,
+        ((struct mempolicy *)arg2)->mode,
+        ((struct mempolicy *)arg2)->nodes.bits[0],
+        arg4);
+}
